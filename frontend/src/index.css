@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===========================================================
+   THEME VARIABLES — the surface palette flips for dark/light.
+   Every existing bg-surface-* / text-surface-* auto-adapts.
+   =========================================================== */
+
+/* Dark theme (default) */
+:root,
+[data-theme="dark"] {
+  --s-50:  248 250 252;
+  --s-100: 241 245 249;
+  --s-200: 226 232 240;
+  --s-300: 203 213 225;
+  --s-400: 148 163 184;
+  --s-500: 100 116 139;
+  --s-600: 71  85  105;
+  --s-700: 51  65  85;
+  --s-800: 30  41  59;
+  --s-900: 15  23  42;
+  --s-950: 2   6   23;
+  --body-bg: #020617;
+  --body-color: #e2e8f0;
+  --scrollbar-track: #0f172a;
+  --scrollbar-thumb: #334155;
+  --scrollbar-hover: #475569;
+}
+
+/* Light theme — inverted surface scale */
+[data-theme="light"] {
+  --s-50:  15  23  42;
+  --s-100: 30  41  59;
+  --s-200: 51  65  85;
+  --s-300: 71  85  105;
+  --s-400: 100 116 139;
+  --s-500: 120 130 150;
+  --s-600: 148 163 184;
+  --s-700: 203 213 225;
+  --s-800: 241 245 249;
+  --s-900: 248 250 252;
+  --s-950: 255 255 255;
+  --body-bg: #ffffff;
+  --body-color: #1e293b;
+  --scrollbar-track: #f1f5f9;
+  --scrollbar-thumb: #cbd5e1;
+  --scrollbar-hover: #94a3b8;
+}
+
+/* ===== Base Styles ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--body-bg);
+  color: var(--body-color);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ===== Scrollbar Styles ===== */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-hover);
+}
+
+/* ===== Glass Card ===== */
+@layer components {
+  .glass-card {
+    @apply bg-surface-800/50 backdrop-blur-xl border border-surface-700/50 rounded-2xl;
+  }
+  
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300 hover:bg-surface-800/70 hover:border-brand-500/30 hover:shadow-lg hover:shadow-brand-500/5;
+  }
+
+  .btn-primary {
+    @apply px-6 py-2.5 bg-gradient-to-r from-brand-600 to-brand-500 text-white font-semibold rounded-xl 
+           hover:from-brand-500 hover:to-brand-400 transition-all duration-300 
+           shadow-lg shadow-brand-500/25 hover:shadow-brand-500/40
+           active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-2.5 bg-surface-700/50 text-surface-200 font-medium rounded-xl border border-surface-600/50
+           hover:bg-surface-600/50 hover:border-surface-500/50 transition-all duration-300
+           active:scale-[0.98];
+  }
+
+  .btn-danger {
+    @apply px-4 py-2 bg-red-500/10 text-red-400 font-medium rounded-xl border border-red-500/20
+           hover:bg-red-500/20 hover:border-red-500/40 transition-all duration-300
+           active:scale-[0.98];
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 bg-surface-900/50 border border-surface-700/50 rounded-xl text-surface-100 
+           placeholder-surface-500 focus:outline-none focus:border-brand-500/50 focus:ring-2 focus:ring-brand-500/20 
+           transition-all duration-300;
+  }
+
+  .select-field {
+    @apply w-full px-4 py-3 bg-surface-900/50 border border-surface-700/50 rounded-xl text-surface-100 
+           focus:outline-none focus:border-brand-500/50 focus:ring-2 focus:ring-brand-500/20 
+           transition-all duration-300 appearance-none cursor-pointer;
+  }
+
+  .label-text {
+    @apply block text-sm font-medium text-surface-400 mb-1.5;
+  }
+
+  .section-badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-brand-400 via-purple-400 to-pink-400 bg-clip-text text-transparent;
+  }
+}
+
+/* ===== Theme transition for key elements ===== */
+.glass-card,
+.glass-card-hover,
+.input-field,
+.select-field,
+nav,
+aside,
+header,
+main {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+/* ===== Print Styles ===== */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+    font-family: 'Times New Roman', serif !important;
+  }
+  .no-print, aside, nav, header, [id="mobile-menu-toggle"], [id="btn-logout"] {
+    display: none !important;
+  }
+  main {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .glass-card {
+    background: white !important;
+    border: 1px solid #ccc !important;
+    backdrop-filter: none !important;
+  }
+  @page {
+    margin: 1cm;
+  }
+}
